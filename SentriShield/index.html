@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentriShield | Enterprise Cyber Threat Intelligence & Awareness OS</title>
+    <meta name="description" content="SentriShield is an enterprise-grade cybersecurity awareness and threat intelligence platform featuring live radar telemetry, heuristic link inspection, credential entropy auditing, and simulated adversarial drills.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="enterprise">
+
+    <!-- Ambient Grid & Glow Backdrops -->
+    <div class="cyber-grid-bg" aria-hidden="true"></div>
+    <div class="ambient-glow cyan" aria-hidden="true"></div>
+    <div class="ambient-glow indigo" aria-hidden="true"></div>
+
+    <!-- Floating Navigation Bar -->
+    <header class="navbar-header">
+        <nav class="navbar" aria-label="Main Navigation">
+            <div class="logo-container">
+                <a href="#threat-radar" class="brand-logo" aria-label="SentriShield Home">
+                    <span class="logo-icon">
+                        <svg width="26" height="30" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 0L0 5.33333V14.2222C0 22.8444 6.02 30.8267 14 32C21.98 30.8267 28 22.8444 28 14.2222V5.33333L14 0Z" fill="url(#shield-grad)"/>
+                            <path d="M14 3.55556L3.5 7.55556V14.2222C3.5 21.0311 8.015 27.2889 14 28.32C19.985 27.2889 24.5 21.0311 24.5 14.2222V7.55556L14 3.55556Z" fill="#030712"/>
+                            <path d="M14 7L8 13H12V21H16V13H20L14 7Z" fill="url(#cyan-glow)"/>
+                            <defs>
+                                <linearGradient id="shield-grad" x1="0" y1="0" x2="28" y2="32" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#06B6D4"/>
+                                    <stop offset="0.5" stop-color="#3B82F6"/>
+                                    <stop offset="1" stop-color="#6366F1"/>
+                                </linearGradient>
+                                <linearGradient id="cyan-glow" x1="8" y1="7" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#06B6D4"/>
+                                    <stop offset="1" stop-color="#14B8A6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                    <div class="logo-text-group">
+                        <span class="brand-title">SENTRI<span class="highlight">SHIELD</span></span>
+                        <span class="brand-subtitle">CYBER THREAT OS</span>
+                    </div>
+                </a>
+            </div>
+
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#threat-radar" class="nav-link active">Radar HUD</a></li>
+                <li><a href="#threat-matrix" class="nav-link">Threat Matrix</a></li>
+                <li><a href="#security-tools" class="nav-link">Inspector Suite</a></li>
+                <li><a href="#phishing-simulator" class="nav-link">Phishing Sim</a></li>
+                <li><a href="#posture-calculator" class="nav-link">Posture Audit</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <!-- Context Perspective Toggle -->
+                <div class="mode-toggle-wrapper" title="Toggle Perspective Context">
+                    <button id="mode-toggle-btn" class="mode-toggle-btn" aria-label="Switch between Enterprise and Personal Threat Context">
+                        <span class="toggle-track"></span>
+                        <span class="toggle-thumb"></span>
+                        <span class="toggle-label enterprise-label">Enterprise</span>
+                        <span class="toggle-label personal-label">Personal</span>
+                    </button>
+                </div>
+
+                <!-- Audio Toggle -->
+                <button id="audio-toggle-btn" class="icon-btn" aria-label="Toggle Audio Effects" title="Tactile Sound Feedback">
+                    <svg class="speaker-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg class="speaker-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    </svg>
+                </button>
+
+                <!-- Emergency Incident Trigger -->
+                <button id="emergency-btn" class="btn btn-alert" aria-label="Report Cyber Incident">
+                    <span class="pulse-dot"></span>
+                    <span class="btn-text">Incident Desk</span>
+                </button>
+
+                <!-- Mobile Navigation Toggle -->
+                <button id="hamburger-btn" class="hamburger-btn" aria-label="Toggle Navigation Drawer" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer Overlay Navigation -->
+    <div id="mobile-drawer" class="mobile-drawer hidden" aria-hidden="true">
+        <div class="mobile-drawer-content">
+            <div class="mobile-drawer-header">
+                <span class="brand-title">SENTRI<span class="highlight">SHIELD</span></span>
+                <button id="mobile-drawer-close" class="modal-close-btn" aria-label="Close Mobile Navigation">&times;</button>
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="#threat-radar" class="mobile-nav-link">Radar HUD</a></li>
+                <li><a href="#threat-matrix" class="mobile-nav-link">Threat Matrix</a></li>
+                <li><a href="#security-tools" class="mobile-nav-link">Inspector Suite</a></li>
+                <li><a href="#phishing-simulator" class="mobile-nav-link">Phishing Drill</a></li>
+                <li><a href="#posture-calculator" class="mobile-nav-link">Posture Audit</a></li>
+                <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+
+        <!-- Hero Section: Radar HUD & Live Telemetry -->
+        <section id="threat-radar" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-pill">
+                        <span class="badge-status live-dot"></span>
+                        <span class="badge-text">SOC AGENT GRID // ACTIVE MONITORING</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Real-Time Cyber Threat Intelligence & <span class="gradient-text">Defense OS</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        SentriShield combines high-precision threat telemetry, heuristic URL inspection, and simulated adversarial drills to protect enterprise infrastructure against modern attack vectors.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#phishing-simulator" class="btn btn-primary btn-glow">
+                            <span>Launch Phishing Drill</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#security-tools" class="btn btn-secondary">
+                            <span>Inspect Suspicious Link</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Telemetry Readout Grid -->
+                    <div class="hero-stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header-row">
+                                <span class="stat-value" id="stat-attacks-counter">142,890</span>
+                                <span class="stat-trend positive">+14.2%</span>
+                            </div>
+                            <span class="stat-label">Attacks Intercepted Today</span>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header-row">
+                                <span class="stat-value text-alert" id="stat-active-phishing">1,420</span>
+                                <span class="stat-trend negative">HIGH</span>
+                            </div>
+                            <span class="stat-label">Active Phishing Nodes</span>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header-row">
+                                <span class="stat-value text-emerald" id="stat-mfa-rate">99.98%</span>
+                                <span class="stat-trend positive">OPTIMAL</span>
+                            </div>
+                            <span class="stat-label">Zero-Trust Efficiency</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Radar Display Panel -->
+                <div class="radar-visual-wrapper">
+                    <div class="radar-card glass-panel">
+                        <div class="radar-header">
+                            <div class="radar-title-group">
+                                <span class="radar-status-dot"></span>
+                                <span class="radar-title">GLOBAL THREAT RADAR // HUD</span>
+                            </div>
+                            <span class="radar-coords" id="radar-coords">LAT: 37.7749° N | LON: 122.4194° W</span>
+                        </div>
+
+                        <div class="canvas-container">
+                            <canvas id="radar-canvas" width="500" height="420" aria-label="Global Cyber Attack Radar Canvas"></canvas>
+                            <div class="radar-overlay-info" id="radar-tooltip">
+                                <span class="tooltip-title">TARGET REGION: NORTH AMERICA</span>
+                                <span class="tooltip-detail">Vector: OAuth Credential Theft</span>
+                            </div>
+                        </div>
+
+                        <div class="radar-footer">
+                            <div class="legend-item"><span class="legend-dot red"></span> Critical Zero-Day</div>
+                            <div class="legend-item"><span class="legend-dot amber"></span> Active Phishing</div>
+                            <div class="legend-item"><span class="legend-dot cyan"></span> MFA Push Spam</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticker Stream -->
+            <div class="threat-ticker-bar">
+                <div class="ticker-label">
+                    <span class="pulse-red"></span> SOC TELEMETRY FEED:
+                </div>
+                <div class="ticker-content-wrapper">
+                    <div class="ticker-track" id="ticker-track">
+                        <!-- Populated by script.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Threat Matrix Section -->
+        <section id="threat-matrix" class="section-padding">
+            <div class="container">
+                <div class="section-header center">
+                    <div class="section-tag">THREAT INTELLIGENCE REPOSITORY</div>
+                    <h2 class="section-title">Interactive <span class="gradient-text">Threat Matrix</span></h2>
+                    <p class="section-description">
+                        Explore modern adversary tactics, analyze structural attack indicators, and master enterprise-level countermeasures.
+                    </p>
+                </div>
+
+                <!-- Category Filters & Search Bar -->
+                <div class="matrix-controls">
+                    <div class="filter-buttons-group" id="threat-filters" role="tablist" aria-label="Filter Threat Vectors">
+                        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Vectors</button>
+                        <button class="filter-btn" data-filter="phishing" role="tab">Phishing & Smishing</button>
+                        <button class="filter-btn" data-filter="ransomware" role="tab">Ransomware & Malware</button>
+                        <button class="filter-btn" data-filter="social" role="tab">Social Engineering</button>
+                        <button class="filter-btn" data-filter="identity" role="tab">Identity & MFA</button>
+                    </div>
+
+                    <div class="search-box-wrapper">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="threat-search-input" class="search-input" placeholder="Search vectors (e.g. Spear Phishing, Session Theft)..." aria-label="Search Threat Matrix">
+                    </div>
+                </div>
+
+                <!-- Threat Grid -->
+                <div class="threat-grid" id="threat-grid">
+                    <!-- Dynamic Threat Cards Injected Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Inspector Suite Section -->
+        <section id="security-tools" class="section-padding bg-surface">
+            <div class="container">
+                <div class="section-header center">
+                    <div class="section-tag">REAL-TIME DEFENSE TOOLS</div>
+                    <h2 class="section-title">Security <span class="gradient-text">Inspector Suite</span></h2>
+                    <p class="section-description">
+                        Analyze suspicious web links, evaluate password entropy, and audit raw email header records locally.
+                    </p>
+                </div>
+
+                <div class="tools-tab-container">
+                    <!-- Segmented Control Bar -->
+                    <div class="tool-switch-buttons">
+                        <button id="tab-btn-url" class="tool-tab-btn active" data-target="tool-url-inspector">
+                            <span class="tool-tab-icon">🔗</span>
+                            <span>Link & URL Inspector</span>
+                        </button>
+                        <button id="tab-btn-pass" class="tool-tab-btn" data-target="tool-password-auditor">
+                            <span class="tool-tab-icon">🔑</span>
+                            <span>Password Entropy Auditor</span>
+                        </button>
+                        <button id="tab-btn-header" class="tool-tab-btn" data-target="tool-header-inspector">
+                            <span class="tool-tab-icon">📧</span>
+                            <span>Email Header Inspector</span>
+                        </button>
+                    </div>
+
+                    <!-- Tool 1: URL Inspector -->
+                    <div id="tool-url-inspector" class="tool-pane active glass-panel">
+                        <div class="tool-grid">
+                            <div class="tool-input-side">
+                                <h3 class="tool-heading">Heuristic Link & Domain Inspector</h3>
+                                <p class="tool-subtext">
+                                    Parse destination URLs to detect typosquatting, raw IP hostnames, untrusted TLDs, subdomain cloaking, and obfuscated parameters.
+                                </p>
+
+                                <form id="url-inspector-form" class="inspector-form">
+                                    <div class="input-group">
+                                        <label for="url-input">Target URL String:</label>
+                                        <div class="input-with-button">
+                                            <input type="text" id="url-input" class="cyber-input" placeholder="https://login.micro-soft-secure-auth.com/verify?user=admin" required autocomplete="off">
+                                            <button type="submit" class="btn btn-primary">
+                                                <span>Scan Link</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <div class="quick-samples">
+                                    <span class="samples-title">Preset Sample Links:</span>
+                                    <div class="sample-chips">
+                                        <button class="chip-btn" data-sample="https://accounts.google.com/ServiceLogin">Clean: Google Account</button>
+                                        <button class="chip-btn" data-sample="http://192.168.1.100/paypal-verify/login.php">Phish: Raw IP Address</button>
+                                        <button class="chip-btn" data-sample="https://microsoft-account-recovery-verify-urgent.xyz/auth">Phish: Typosquatting TLD</button>
+                                        <button class="chip-btn" data-sample="http://bankofamerica.com.security-alert-check.online/signin">Phish: Subdomain Cloaking</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tool-output-side">
+                                <div class="scanner-status-card" id="url-scanner-output">
+                                    <div class="empty-state-placeholder">
+                                        <span class="radar-pulse-icon">🔍</span>
+                                        <h4>Awaiting Input String</h4>
+                                        <p>Enter a URL or click a preset sample above to run heuristic diagnostic scanning.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tool 2: Password Auditor -->
+                    <div id="tool-password-auditor" class="tool-pane glass-panel">
+                        <div class="tool-grid">
+                            <div class="tool-input-side">
+                                <h3 class="tool-heading">Password Entropy & Crack-Time Auditor</h3>
+                                <p class="tool-subtext">
+                                    Calculate credential entropy and brute-force resistance against modern multi-GPU arrays. <em>Zero data leaves your browser.</em>
+                                </p>
+
+                                <div class="input-group">
+                                    <label for="password-input">Test Password Complexity:</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" id="password-input" class="cyber-input" placeholder="Type a password to audit..." autocomplete="off">
+                                        <button type="button" id="toggle-password-visibility" class="toggle-visibility-btn" aria-label="Toggle password visibility">👁️</button>
+                                    </div>
+                                </div>
+
+                                <div class="entropy-meter-container">
+                                    <div class="meter-labels">
+                                        <span>Entropy Index</span>
+                                        <span id="entropy-score-text" class="score-text">0.0 Bits (Empty)</span>
+                                    </div>
+                                    <div class="meter-bar-bg">
+                                        <div id="entropy-meter-fill" class="meter-bar-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="password-checks-list" id="password-checklist">
+                                    <div class="check-item" data-check="length"><span class="check-icon">❌</span> 12+ Characters Length</div>
+                                    <div class="check-item" data-check="uppercase"><span class="check-icon">❌</span> Uppercase Letters (A-Z)</div>
+                                    <div class="check-item" data-check="lowercase"><span class="check-icon">❌</span> Lowercase Letters (a-z)</div>
+                                    <div class="check-item" data-check="numbers"><span class="check-icon">❌</span> Numbers (0-9)</div>
+                                    <div class="check-item" data-check="symbols"><span class="check-icon">❌</span> Special Symbols (!@#$%)</div>
+                                    <div class="check-item" data-check="unique"><span class="check-icon">❌</span> No Repeated Character Sequences</div>
+                                </div>
+                            </div>
+
+                            <div class="tool-output-side">
+                                <div class="audit-results-card glass-panel" id="password-audit-output">
+                                    <h4 class="audit-title">GPU Brute-Force Matrix</h4>
+                                    <div class="audit-metric-group">
+                                        <div class="audit-metric">
+                                            <span class="metric-label">Estimated GPU Crack Time:</span>
+                                            <span class="metric-value text-alert" id="crack-time-display">Instant (&lt; 1 sec)</span>
+                                        </div>
+                                        <div class="audit-metric">
+                                            <span class="metric-label">Calculated Entropy:</span>
+                                            <span class="metric-value" id="entropy-bits-display">0.0 Bits</span>
+                                        </div>
+                                        <div class="audit-metric">
+                                            <span class="metric-label">Keyspace Combinations:</span>
+                                            <span class="metric-value" id="combinations-display">1</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="audit-tips-box" id="audit-recommendations">
+                                        <h5>💡 Architect Recommendation</h5>
+                                        <p>Use a passphrase containing 4+ random words or an enterprise Password Manager to generate 16+ character keys.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tool 3: Email Header Inspector -->
+                    <div id="tool-header-inspector" class="tool-pane glass-panel">
+                        <div class="tool-grid">
+                            <div class="tool-input-side">
+                                <h3 class="tool-heading">Email Header & Authentication Analyzer</h3>
+                                <p class="tool-subtext">
+                                    Inspect raw headers to audit SPF, DKIM, and DMARC record alignment, IP hop relays, and spoofed sender domain addresses.
+                                </p>
+
+                                <form id="header-inspector-form" class="inspector-form">
+                                    <div class="input-group">
+                                        <label for="header-input">Paste Raw Email Header Text:</label>
+                                        <textarea id="header-input" class="cyber-textarea" rows="6" placeholder="Received: from mail.spoofed-server.net (IP: 185.220.101.4)...
+Authentication-Results: spf=fail; dkim=fail; dmarc=fail..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="margin-top: 0.75rem;">
+                                        <span>Audit Email Header</span>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="tool-output-side">
+                                <div class="scanner-status-card" id="header-scanner-output">
+                                    <div class="empty-state-placeholder">
+                                        <span class="radar-pulse-icon">📧</span>
+                                        <h4>Awaiting Header Text</h4>
+                                        <p>Paste raw email headers into the input area on the left to verify authentication tokens.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Phishing Simulator & Scenario Drill Section -->
+        <section id="phishing-simulator" class="section-padding">
+            <div class="container">
+                <div class="section-header center">
+                    <div class="section-tag">SIMULATED ADVERSARIAL DRILL</div>
+                    <h2 class="section-title">SentriQuiz & <span class="gradient-text">Phishing Drill</span></h2>
+                    <p class="section-description">
+                        Test your security instincts against authentic email, SMS, and authentication push scenarios. Spot the red flags.
+                    </p>
+                </div>
+
+                <div class="simulator-wrapper glass-panel">
+                    <div class="sim-header">
+                        <div class="sim-progress-group">
+                            <span class="sim-step-text" id="sim-step-indicator">Scenario 1 of 5</span>
+                            <div class="sim-progress-bar">
+                                <div class="sim-progress-fill" id="sim-progress-fill" style="width: 20%;"></div>
+                            </div>
+                        </div>
+                        <div class="sim-score-badge">
+                            <span>Score: </span>
+                            <strong id="sim-score-value">0 pts</strong>
+                        </div>
+                    </div>
+
+                    <div class="sim-body" id="sim-scenario-container">
+                        <!-- Injected by script.js -->
+                    </div>
+
+                    <div class="sim-footer" id="sim-controls">
+                        <button id="sim-prev-btn" class="btn btn-secondary" disabled>Previous</button>
+                        <button id="sim-submit-btn" class="btn btn-primary btn-glow" disabled>Confirm Directive</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Posture Self-Assessment Section -->
+        <section id="posture-calculator" class="section-padding bg-surface">
+            <div class="container">
+                <div class="section-header center">
+                    <div class="section-tag">SECURITY HYGIENE AUDIT</div>
+                    <h2 class="section-title">Cyber Hygiene <span class="gradient-text">Posture Audit</span></h2>
+                    <p class="section-description">
+                        Evaluate your defense readiness across 5 key operational pillars in under 60 seconds.
+                    </p>
+                </div>
+
+                <div class="posture-wrapper glass-panel">
+                    <form id="posture-form" class="posture-grid">
+                        <div class="posture-question-card">
+                            <label class="posture-label" for="posture-mfa">1. Multi-Factor Authentication (MFA) Setup:</label>
+                            <select id="posture-mfa" class="cyber-select">
+                                <option value="100">FIDO2 Hardware Passkeys / Authenticator App everywhere</option>
+                                <option value="60">SMS OTP for major accounts</option>
+                                <option value="20">MFA disabled on several personal/work accounts</option>
+                            </select>
+                        </div>
+
+                        <div class="posture-question-card">
+                            <label class="posture-label" for="posture-pass">2. Password Management Strategy:</label>
+                            <select id="posture-pass" class="cyber-select">
+                                <option value="100">Encrypted Password Manager with 16+ char unique keys</option>
+                                <option value="50">Browser auto-save with master password</option>
+                                <option value="10">Reusing 2-3 favorite passwords across multiple sites</option>
+                            </select>
+                        </div>
+
+                        <div class="posture-question-card">
+                            <label class="posture-label" for="posture-link">3. Link & Email Verification Habits:</label>
+                            <select id="posture-link" class="cyber-select">
+                                <option value="100">Always inspect domain names & use URL scanners before logging in</option>
+                                <option value="50">Check sender name but rarely verify full domain address</option>
+                                <option value="10">Click links directly from emails/SMS without checking</option>
+                            </select>
+                        </div>
+
+                        <div class="posture-question-card">
+                            <label class="posture-label" for="posture-patch">4. Patch Management & System Updates:</label>
+                            <select id="posture-patch" class="cyber-select">
+                                <option value="100">Automatic updates enabled on all OS, browsers & apps</option>
+                                <option value="50">Manual updates performed once a month</option>
+                                <option value="10">Delay updates for months due to reboot inconvenience</option>
+                            </select>
+                        </div>
+
+                        <div class="posture-question-card">
+                            <label class="posture-label" for="posture-backup">5. Backup & Data Resilience Protocol:</label>
+                            <select id="posture-backup" class="cyber-select">
+                                <option value="100">3-2-1 Rule: Immutable cloud backup + air-gapped drive</option>
+                                <option value="50">Standard cloud sync (OneDrive / Google Drive)</option>
+                                <option value="0">No routine backups maintained</option>
+                            </select>
+                        </div>
+
+                        <div style="grid-column: 1 / -1; margin-top: 1rem; text-align: center;">
+                            <button type="submit" class="btn btn-primary btn-glow">Calculate Posture Rating</button>
+                        </div>
+                    </form>
+
+                    <div id="posture-result-box" class="posture-result-card hidden">
+                        <!-- Result populated by script.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section-padding">
+            <div class="container">
+                <div class="section-header center">
+                    <div class="section-tag">KNOWLEDGE BASE</div>
+                    <h2 class="section-title">Cyber Hygiene & <span class="gradient-text">Protocol FAQ</span></h2>
+                    <p class="section-description">
+                        Clear, actionable guidance for common cybersecurity questions and enterprise compliance protocols.
+                    </p>
+                </div>
+
+                <div class="faq-accordion-container" id="faq-accordion">
+                    <!-- FAQ Items populated by script.js -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Emergency Incident Desk Modal -->
+    <div id="incident-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon text-alert">🚨</span>
+                    <h3 id="modal-title" class="modal-title">Incident Triage & Emergency Response Desk</h3>
+                </div>
+                <button id="modal-close-btn" class="modal-close-btn" aria-label="Close Modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <p class="modal-subtext">
+                    Specify incident characteristics to trigger automated triage isolation protocols and dispatch containment steps.
+                </p>
+
+                <form id="incident-form">
+                    <div class="form-group">
+                        <label for="incident-type">Incident Category:</label>
+                        <select id="incident-type" class="cyber-select" required>
+                            <option value="phishing-click">Clicked Suspicious Link / Entered Credentials</option>
+                            <option value="ransomware-alert">Suspicious File Execution / Encrypted Files</option>
+                            <option value="mfa-push">MFA Fatigue / Unauthorized Push Approval</option>
+                            <option value="data-spill">Accidental Sensitive Data Leakage</option>
+                            <option value="device-lost">Lost or Stolen Enterprise Endpoint Device</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incident-impact">Impact Scope Level:</label>
+                        <select id="incident-impact" class="cyber-select" required>
+                            <option value="low">Personal / Individual Workstation</option>
+                            <option value="medium">Departmental Server / Shared Drive</option>
+                            <option value="critical">Enterprise Domain Controller / Core Infrastructure</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incident-details">Incident Observations / Payload Notes:</label>
+                        <textarea id="incident-details" class="cyber-textarea" rows="3" placeholder="Describe suspicious senders, error messages, domain addresses, or anomalous behaviors..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-alert btn-glow full-width">
+                        Generate Rapid Response Protocol & Submit
+                    </button>
+                </form>
+
+                <div id="incident-response-output" class="incident-response-box hidden">
+                    <!-- Populated by script.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Defense Certification Modal -->
+    <div id="certificate-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+        <div class="modal-card cert-modal-card glass-panel center-text">
+            <button id="cert-close-btn" class="modal-close-btn" aria-label="Close Certificate Modal">&times;</button>
+
+            <div class="cert-badge-wrapper">
+                <span class="cert-gold-star">🏆</span>
+                <h3 id="cert-modal-title" class="cert-heading">SentriShield Defense Certification</h3>
+                <p class="cert-subtitle">Cyber Threat Awareness & Phishing Resistance Mastery</p>
+
+                <div class="form-group" style="max-width: 340px; margin: 0 auto 1.25rem auto;">
+                    <label for="cert-name-input" style="font-size: 0.8rem; color: var(--text-muted);">Recipient Full Name:</label>
+                    <input type="text" id="cert-name-input" class="cyber-input center-text" value="CYBER DEFENSE SPECIALIST" placeholder="Type your full name...">
+                </div>
+
+                <div class="cert-card-visual">
+                    <div class="cert-logo-row">
+                        <span class="cert-logo-icon">🛡️ SENTRISHIELD</span>
+                        <span class="cert-id" id="cert-id-code">CERT-2026-8941X</span>
+                    </div>
+                    <div class="cert-user-row">
+                        <span class="cert-granted">THIS CERTIFIES THAT YOU HAVE SUCCESSFULY COMPLETED</span>
+                        <h4 class="cert-recipient-name" id="cert-user-name">CYBER DEFENSE SPECIALIST</h4>
+                        <p class="cert-score-summary">Achieved <strong id="cert-final-score">100% Score</strong> in Simulated Adversarial Drills.</p>
+                    </div>
+                    <div class="cert-footer-row">
+                        <span class="cert-date">Issued: July 2026</span>
+                        <span class="cert-verified">STATUS: VERIFIED SECURE</span>
+                    </div>
+                </div>
+
+                <div class="cert-actions">
+                    <button id="print-cert-btn" class="btn btn-primary">
+                        <span>Print / Save Certificate</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Threat Detail Briefing Modal -->
+    <div id="threat-detail-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="threat-modal-title">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon" id="threat-modal-icon">🛡️</span>
+                    <h3 id="threat-modal-title" class="modal-title">Threat Detail Briefing</h3>
+                </div>
+                <button id="threat-modal-close-btn" class="modal-close-btn" aria-label="Close Modal">&times;</button>
+            </div>
+            <div class="modal-body" id="threat-modal-body">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer-section">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="brand-logo">
+                    <span class="logo-icon">🛡️</span>
+                    <span class="brand-title">SENTRI<span class="highlight">SHIELD</span></span>
+                </div>
+                <p class="footer-tagline">
+                    Enterprise Cyber Threat Intelligence, Human Risk Management, and Real-Time Awareness OS.
+                </p>
+                <div class="status-indicator-pill">
+                    <span class="live-dot"></span>
+                    <span>DEFENSE GRID: OPTIMAL</span>
+                </div>
+            </div>
+
+            <div class="footer-links-column">
+                <h4>Platform Modules</h4>
+                <ul>
+                    <li><a href="#threat-radar">Radar HUD</a></li>
+                    <li><a href="#threat-matrix">Threat Matrix</a></li>
+                    <li><a href="#security-tools">Link Inspector</a></li>
+                    <li><a href="#security-tools">Password Auditor</a></li>
+                    <li><a href="#phishing-simulator">Phishing Simulator</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-column">
+                <h4>Emergency Directives</h4>
+                <ul>
+                    <li><a href="#emergency-btn" onclick="document.getElementById('emergency-btn').click();">Report Incident</a></li>
+                    <li><a href="#faq">Phishing Playbook</a></li>
+                    <li><a href="#faq">Ransomware Response</a></li>
+                    <li><a href="#faq">MFA Enforcement</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 SentriShield Security Systems. Built for enterprise-grade defense awareness.</p>
+                <div class="legal-links">
+                    <a href="#">Privacy Protocol</a>
+                    <span>•</span>
+                    <a href="#">Terms of Defense</a>
+                    <span>•</span>
+                    <a href="#">Security Disclosure</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
